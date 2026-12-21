@@ -75,6 +75,16 @@
         current = current.next;
       }
       console.log(head1 === null ? null : maxValue);
+
+      //Insert a Node at begining
+
+      let node5 = new Node(100);
+      //   current = head1;
+      node5.next = head1;
+      head1 = node5;
+
+      current = head1;
+      console.log(current);
     </script>
   </body>
 </html>
