@@ -7,7 +7,7 @@
   </head>
   <body>
     <script>
-      let node = {
+      let head = {
         data: 10,
         next: {
           data: 20,
@@ -17,7 +17,22 @@
           },
         },
       };
-      console.log(node);
+
+      class Node {
+        constructor(data) {
+          ((this.data = data), (this.next = null));
+        }
+      }
+      let node = new Node(10);
+      let node1 = new Node(20);
+      let node2 = new Node(30);
+
+      node.next = node1;
+      node1.next = node2;
+
+      let head1 = node;
+
+      console.log(head1);
     </script>
   </body>
 </html>
