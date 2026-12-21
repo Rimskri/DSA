@@ -95,6 +95,20 @@
       current.next = node6;
       current = head1;
       console.log(current);
+
+      //Insert at a spefic position
+      let node7 = new Node(500);
+      let position = 4;
+      current = head1;
+      for (let i = 1; i < position - 1; i++) {
+        current = current.next;
+      }
+      node7.next = current.next;
+      current.next = node7;
+
+      current = head1;
+
+      console.log(current);
     </script>
   </body>
 </html>
