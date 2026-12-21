@@ -64,6 +64,17 @@
       } else {
         console.log("Not Found");
       }
+
+      //search Biggest Value
+      current = head1;
+      let maxValue = -Infinity;
+      while (current != null) {
+        if (current.data > maxValue) {
+          maxValue = current.data;
+        }
+        current = current.next;
+      }
+      console.log(head1 === null ? null : maxValue);
     </script>
   </body>
 </html>
