@@ -85,6 +85,16 @@
 
       current = head1;
       console.log(current);
+
+      //Insert a node at the end
+      let node6 = new Node(200);
+      current = head1;
+      while (current.next != null) {
+        current = current.next;
+      }
+      current.next = node6;
+      current = head1;
+      console.log(current);
     </script>
   </body>
 </html>
