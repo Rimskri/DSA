@@ -150,6 +150,16 @@
 
       current = head1;
       console.log(current);
+
+      //Delt by value
+      target = 40;
+      current = head1;
+      while (current.next.data != target) {
+        current = current.next;
+      }
+      current.next = current.next.next;
+      current = head1;
+      console.log(current);
     </script>
   </body>
 </html>
