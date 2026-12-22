@@ -254,6 +254,32 @@
       }
 
       console.log(findCycleStart(head1));
+
+      function findCycleLength(head1) {
+        let slow = head1;
+        let fast = head1;
+
+        while (fast != null && fast.next != null) {
+          slow = slow.next;
+          fast = fast.next.next;
+
+          if (slow === fast) {
+            let count = 1;
+            fast = fast.next;
+
+            while (slow !== fast) {
+              count++;
+              fast = fast.next;
+            }
+
+            return count;
+          }
+        }
+
+        return 0;
+      }
+
+      console.log(findCycleLength(head1));
     </script>
   </body>
 </html>
