@@ -154,12 +154,35 @@
       //Delt by value
       target = 40;
       current = head1;
-      while (current.next.data != target) {
-        current = current.next;
+
+      if (head1 === null) {
+        console.log("Empty list");
+      } else if (head1.data === target) {
+        head1 = head1.next;
+      } else {
+        while (current.next !== null && current.next.data !== target) {
+          current = current.next;
+        }
+
+        if (current.next !== null) {
+          current.next = current.next.next;
+        }
       }
-      current.next = current.next.next;
+
       current = head1;
       console.log(current);
+
+      //reverse Linllist
+      current = head1;
+      let arr = [];
+      while (current != null) {
+        arr.push(current.data); // 12 2
+        current = current.next;
+      }
+      for (let i = arr.length - 1; i >= 0; i--) {
+        current.data = arr[i];
+        current = current.next;
+      }
     </script>
   </body>
 </html>
