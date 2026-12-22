@@ -212,16 +212,48 @@
       console.log(slow.data);
 
       //Cycle check
-      slow = head1;
-      fast = head1;
-      while (fast.next != null && fast.next.next != null) {
-        slow = slow.next;
-        fast = fast.next.next;
-        if (slow === fast) {
-          return true;
-          break;
+      function detectCycle(head1) {
+        let slow = head1;
+        let fast = head1;
+
+        while (fast != null && fast.next != null) {
+          slow = slow.next;
+          fast = fast.next.next;
+
+          if (slow === fast) {
+            return true;
+          }
         }
+
+        return false;
       }
+
+      console.log(detectCycle(head1));
+
+      function findCycleStart(head1) {
+        let slow = head1;
+        let fast = head1;
+
+        while (fast != null && fast.next != null) {
+          slow = slow.next;
+          fast = fast.next.next;
+
+          if (slow === fast) {
+            slow = head1;
+
+            while (slow !== fast) {
+              slow = slow.next;
+              fast = fast.next;
+            }
+
+            return slow.data;
+          }
+        }
+
+        return null;
+      }
+
+      console.log(findCycleStart(head1));
     </script>
   </body>
 </html>
